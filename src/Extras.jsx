@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import { FaGlobe, FaMobileAlt, FaServer, FaPaperPlane, FaCheckCircle } from 'react-icons/fa'
 
 // Photo: put your picture at public/profile.jpg
 export function Photo() {
   const [missing, setMissing] = useState(false)
   return <div className="photo">
-    <div>{missing ? <b>RB</b> : <img src="/profile.jpg" alt="Rupesh Badode" onError={() => setMissing(true)} />}</div>
+    <div>{missing ? <b>RB</b> : <img src="../public/IMG_1984.png" alt="Rupesh Badode" onError={() => setMissing(true)} />}</div>
     <span><i /> Open to freelance work</span>
   </div>
 }
@@ -23,22 +24,20 @@ export function Services() {
   </section>
 }
 
-const types = ['Website / web app', 'Mobile app', 'Backend / API', 'Full-time role', 'Other']
-
 export function HireForm() {
   const [status, setStatus] = useState('idle')
-  const [type, setType] = useState(types[0])
   const [text, setText] = useState('')
   async function send(e) {
     e.preventDefault()
     const form = e.currentTarget
     setStatus('sending')
     try {
-      const res = await fetch('https://formsubmit.co/ajax/rupeshbadode77@gmail.com', {
-        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
-      })
-      const data = await res.json()
-      if (!res.ok || String(data.success) !== 'true') throw new Error()
+      await emailjs.sendForm(
+        'service_1s170i5',
+        'template_u0fby1e',
+        form,
+        { publicKey: 'J7RpXmc9aZbyrY4w5' }
+      )
       setStatus('sent')
     } catch { setStatus('error') }
   }
@@ -48,15 +47,11 @@ export function HireForm() {
     <button className="btn" onClick={() => { setText(''); setStatus('idle') }}>Send another request</button>
   </div>
   return <form className="form" onSubmit={send}>
-    <input type="hidden" name="_subject" value="New hire request from portfolio" />
     <input type="text" name="_honey" className="honey" tabIndex="-1" autoComplete="off" />
-    <fieldset className="full"><legend>What do you need?</legend>{types.map(x =>
-      <label className="chip" key={x}><input type="radio" name="project" value={x} checked={type === x} onChange={() => setType(x)} /><span>{x}</span></label>)}
-    </fieldset>
-    <label>Your name<input name="name" autoComplete="name" placeholder="Full name" required /></label>
-    <label>Your email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
-    <label className="full">Budget (optional)<input name="budget" placeholder="Amount and currency" /></label>
-    <label className="full">Project details<textarea name="message" rows="5" maxLength="1000" placeholder="What are you building, and by when?" value={text} onChange={e => setText(e.target.value)} required /><small>{text.length}/1000</small></label>
+    <label>Name<input name="name" autoComplete="name" placeholder="Your name" required /></label>
+    <label>Subject<input name="_subject" placeholder="Subject" required /></label>
+    <label className="full">Mail<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+    <label className="full">Message<textarea name="message" rows="5" maxLength="1000" placeholder="Write your message" value={text} onChange={e => setText(e.target.value)} required /><small>{text.length}/1000</small></label>
     <button className="btn" disabled={status === 'sending'}><FaPaperPlane /> {status === 'sending' ? 'Sending…' : 'Send request'}</button>
     {status === 'error' && <p className="full error" role="alert">Could not send. Your text is still here. Try again or email rupeshbadode77@gmail.com.</p>}
   </form>

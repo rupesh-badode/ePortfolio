@@ -12,9 +12,9 @@ export const skills = {
   'Auth and tools': ['JWT','Role-based auth','Git','GitHub','VS Code','Postman','npm']
 }
 export const jobs = [
-  { role:'React JS and React Native Developer', company:'Star Chain Labs, Remote', time:'Dec 2025 to present',
+  { role:'React JS and React Native Developer', company:'Star Chain Labs', time:'Dec 2025 to present',
     text:'Building a Job Portal in React.js: modules for different user roles, backend API integration and reusable components.' },
-  { role:'React JS Developer Intern', company:'Signmious Tech, Indore', time:'Jan 2025 to Jun 2025',
+  { role:'React JS Developer Intern', company:'Signmious Tech, Indore (Remote)', time:'Jan 2025 to Jun 2025',
     text:'Built responsive, reusable React components, integrated REST APIs and fixed frontend bugs.' }
 ]
 export const projects = [
