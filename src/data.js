@@ -15,7 +15,7 @@ export const jobs = [
   { role:'React JS and React Native Developer', company:'Star Chain Labs', time:'Dec 2025 to present',
     text:'I have around 1.4 years of experience in frontend and mobile application development at Star Chain Labs.' },
   { role:'React JS Developer Intern', company:'Signmious Tech, Indore (Remote)', time:'Jan 2025 to Jun 2025',
-    text:'' }
+    text:'Worked as a React JS Developer Intern at Signmious Tech, where I gained hands-on experience in developing responsive and user-friendly web applications using React.js, JavaScript, HTML, and CSS. Worked on reusable components, API integration, debugging, and UI improvements while collaborating with the development team to build and maintain web application features.' }
 ]
 export const projects = [
   { name:'CRM App', stack:['React Native','Expo','Socket.IO','FCM / APNs','JWT','MongoDB','Notification Service','real-time chat','audio/video calls'],
