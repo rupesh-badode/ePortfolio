@@ -1,6 +1,51 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { FaGlobe, FaMobileAlt, FaServer, FaPaperPlane, FaCheckCircle } from 'react-icons/fa'
+import { FaGlobe, FaMobileAlt, FaServer, FaPaperPlane, FaCheckCircle, FaDownload, FaExternalLinkAlt, FaTimes, FaFilePdf } from 'react-icons/fa'
+
+export const CV_URL = '/Rupesh_Badode_CV.pdf'
+
+export function CvModal({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = e => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
+
+  if (!open) return null
+  return <div className="modal-backdrop" role="presentation" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+      <div className="modal-head">
+        <div className="modal-title">
+          <FaFilePdf />
+          <h3 id="cv-modal-title">Rupesh Badode — CV</h3>
+        </div>
+        <div className="modal-actions">
+          <a className="btn ghost sm" href={CV_URL} target="_blank" rel="noreferrer"><FaExternalLinkAlt /> Open</a>
+          <a className="btn sm" href={CV_URL} download="Rupesh_Badode_CV.pdf"><FaDownload /> Download</a>
+        </div>
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="Close CV preview"><FaTimes /></button>
+      </div>
+      <div className="modal-body">
+        <object data={`${CV_URL}#view=FitH`} type="application/pdf" className="cv-frame" aria-label="Rupesh Badode CV PDF preview">
+          <div className="cv-fallback">
+            <FaFilePdf />
+            <p>Inline PDF preview isn&apos;t supported on this browser.</p>
+            <div className="actions">
+              <a className="btn ghost" href={CV_URL} target="_blank" rel="noreferrer"><FaExternalLinkAlt /> Open CV</a>
+              <a className="btn" href={CV_URL} download="Rupesh_Badode_CV.pdf"><FaDownload /> Download PDF</a>
+            </div>
+          </div>
+        </object>
+      </div>
+    </div>
+  </div>
+}
 
 // Photo: put your picture at public/profile.jpg
 export function Photo() {
@@ -36,10 +81,20 @@ export function HireForm() {
         'service_1s170i5',
         'template_u0fby1e',
         form,
-        { publicKey: 'J7RpXmc9aZbyrY4w5' }
+        { publicKey: 'U7XQSvK-2W4g8ZDnc' }
       )
       setStatus('sent')
-    } catch { setStatus('error') }
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+
+      alert(
+        `Email Error: ${error?.status || 'Unknown'} - ${error?.text || error?.message || 'Unknown error'
+        }`
+      );
+
+      setStatus('error');
+    }
+
   }
   if (status === 'sent') return <div className="form done" role="status">
     <FaCheckCircle />

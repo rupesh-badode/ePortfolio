@@ -56,7 +56,7 @@ export default function Scene() {
         cloud.rotation.y = time * .00012 + mouse.x
         cloud.rotation.x += (mouse.y + .15 - cloud.rotation.x) * .05
       }
-      const wide = innerWidth > 800
+      const wide = innerWidth > 960
       cloud.position.x = wide ? 2 : 0
       mat.opacity = wide ? (p < .1 ? 1 : .5) : .3
       renderer.render(scene, cam)
