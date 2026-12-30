@@ -21,7 +21,7 @@ export const projects = [
   { name:'CRM App', stack:['React Native','Expo','Socket.IO','FCM / APNs','JWT','MongoDB','Notification Service','real-time chat','audio/video calls'],
     text:'Cross-platform CRM for customer management and team communication, with real-time chat, push notifications and session-based auth.',
     url:'https://apps.apple.com/in/app/star-chain-labs/id6835849082', cta:'View on App Store' },
-  {name:"ABFurniture", stack:["React.js","Tailwind CSS","Axios","Context API"],
+  {name:"ABFurniture", stack:["React.js","Tailwind CSS","Axios","Context API","frontend and backend ","Razorpay payment","node.js","express.js","MongoDB","JWT authentication"],
     text:"E-Commerce platform for AB Furniture with product listing, cart, checkout and payment integration.",
     url:"https://abfurniture-home.vercel.app/", cta:"Visit website"
   },
